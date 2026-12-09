@@ -43,13 +43,13 @@
 
             if (image) {
                 flag.src = image;
-                flag.alt = "Bandera del país seleccionado";
+                button.disabled = false;
             } else {
                 flag.removeAttribute("src");
-                flag.alt = "";
+                button.disabled = true;
+
             }
 
-            button.disabled = !image;
         }
 
         prefixInput.addEventListener("input", update);
