@@ -1,25 +1,48 @@
-# Consigue habilitar el botón
+# Habilitar botones con eventos
 
-A continuación una serie de ejercicios para practicar el evento [_change_](https://www.w3schools.com/jsref/event_onchange.asp)
+Abre cada HTML en el navegador y completa su último `<script>`. El botón **Continuar** empieza deshabilitado: tu código debe habilitarlo cuando se cumpla la condición y volver a deshabilitarlo cuando deje de cumplirse. Escribe el JavaScript dentro de cada HTML. No necesitas instalar dependencias.
 
-¿Cómo habilitar o deshabilitar un botón en JavaScript? [Ayuda](https://www.w3schools.com/jsref/prop_pushbutton_disabled.asp)
+| Archivo | Reto |
+| --- | --- |
+| [index1.html](index1.html) | Seleccionar «Sí» en un `<select>` |
+| [index2.html](index2.html) | Marcar la casilla de aceptación |
+| [index3.html](index3.html) | Escribir un prefijo admitido y un teléfono de 9 cifras |
 
-# Index1.html
+## Ver la solución en GitHub Pages
 
-Hasta que no seleccionemos la opción de aceptar los términos y condiciones, no podemos habilitar el botón. (No pasará nada al hacer clic en el botón)
+Cuando actives GitHub Pages desde la rama `solution`, podrás probar los tres ejercicios resueltos aquí:
 
-# Index2.html
+- [Ejercicio 1: select](https://omiras.github.io/enable-the-buttons/index1.html)
+- [Ejercicio 2: checkbox](https://omiras.github.io/enable-the-buttons/index2.html)
+- [Ejercicio 3: teléfono y prefijo](https://omiras.github.io/enable-the-buttons/index3.html)
 
-Hay que hacer click en el _checkbox_ para aceptar los términos y condiciones y poder continuar. (No pasará nada al hacer clic en el botón)
+## Pistas comunes
 
-# Index3.html
+1. Recupera el control que cambia y el botón con `document.querySelector()`.
+2. Escucha `change` en el `<select>` o el checkbox. En los campos de texto del ejercicio 3, `input` permite comprobar mientras se escribe.
+3. Lee `.value` en el `<select>` y los campos de texto; en un checkbox, lee `.checked`.
+4. Actualiza la propiedad `.disabled` del botón. Si la condición es verdadera, `disabled` debe ser `false`; si deja de cumplirse, vuelve a `true`.
 
-Este ejercicio se puede hacer con el evento _change_ o el evento _input_
+```js
+const control = document.querySelector("#miControl");
+const boton = document.querySelector("#miBoton");
+control.addEventListener("change", function () {
+  boton.disabled = !control.checked;
+});
+```
 
-Para poder continuar y habilitar el botón:
+El fragmento muestra la técnica con nombres genéricos: usa los ID reales de cada ejercicio y decide qué condición necesitas comprobar.
 
-1. Debemos tener un prefijo válido de 3 carácteres
-2. Suponemos que todos los teléfonos deben ser de 9 carácteres
-3. Cuando escribamos un prefijo válido, debe aparecer la bandera del país correspondiente (bueno, en realidad, solo tenemos las banderas de los prefijos para España, Francia, Reino Unido y Alemania) en el elemento #flagDisplay
+### Ejercicio 3
 
-**BONUS** : Arregla el CSS, que los input y la imagen no estan alineados ni hay separación entre ellos 😁
+El prefijo debe ser uno de `+34`, `+44`, `+49` o `+33`. El objeto `countryFlags` ya relaciona cada prefijo con una imagen. Para consultar una clave guardada en una variable, usa corchetes: `countryFlags[prefijo]`. Muestra la bandera en `#flagDisplay` cuando el prefijo sea válido y quítala cuando no lo sea. El teléfono debe tener exactamente nueve cifras. Comprueba los dos campos antes de habilitar el botón.
+
+## Comprueba el comportamiento
+
+- En `index1.html`, elige «Sí» y después «No»: el botón debe habilitarse y deshabilitarse.
+- En `index2.html`, marca y desmarca la casilla: el botón debe seguir su estado.
+- En `index3.html`, prueba un prefijo admitido con nueve cifras, cambia el prefijo por uno no admitido y borra una cifra del teléfono. Comprueba también que la bandera aparece y desaparece según el prefijo.
+
+## Ayuda con IA
+
+Copia y pega **todo** el contenido de [PROMPT-PARA-IA.md](PROMPT-PARA-IA.md) en ChatGPT antes de plantear tu duda. Pide una pista sobre el paso en el que te has atascado.

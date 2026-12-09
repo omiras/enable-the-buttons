@@ -4,21 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicios Event Change</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
-    <style>
-        .number {
-            display: flex;
-        }
-        .number img {
-            width: 200px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
-    <main class="container">
+    <main>
         <h2>Ejercicio 3: Ingresa tu número de teléfono y prefijo de país para poder continuar. Solo aceptamos España, Francia, Reino Unido o Alemania.</h2>
         <div class="number">
-            <img style="width: 100px;" id="flagDisplay" class="flag">
+            <img id="flagDisplay" alt="">
             <input type="text" id="phonePrefix" placeholder="+34" maxlength="3">
             <input type="tel" id="phoneNumber" placeholder="666777888" maxlength="9">
         </div>
@@ -40,3 +33,4 @@
     </script>  
 </body>
 </html>
+
