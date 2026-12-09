@@ -37,13 +37,14 @@
         const prefixInput = document.querySelector("#phonePrefix");
         const flag = document.querySelector("#flagDisplay");
         const button = document.querySelector("#continue");
+        const phoneNumber = document.querySelector("#phoneNumber"); 
 
         function update() {
             const image = countryFlags[prefixInput.value];
 
             if (image) {
                 flag.src = image;
-                button.disabled = false;
+                button.disabled = phoneNumber.value.length != 9;
             } else {
                 flag.removeAttribute("src");
                 button.disabled = true;
@@ -53,6 +54,7 @@
         }
 
         prefixInput.addEventListener("input", update);
+        phoneNumber.addEventListener("input", update);
 
     </script>  
 </body>
