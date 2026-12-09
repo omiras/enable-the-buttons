@@ -19,7 +19,7 @@ Este ejercicio se puede hacer con el evento _change_ o el evento _input_
 Para poder continuar y habilitar el botón:
 
 1. Debemos tener un prefijo válido de 3 carácteres
-2. Suponemos que todos los teléfonos deben ser de 9 carácteres
-3. Cuando escribamos un prefijo válido, debe aparecer la bandera del país correspondiente (bueno, en realidad, solo tenemos las banderas de los prefijos para España, Francia, Reino Unido y Alemania) en el elemento #flagDisplay
+2. Cuando escribamos un prefijo válido, debe aparecer la bandera del país correspondiente (bueno, en realidad, solo tenemos las banderas de los prefijos para España, Francia, Reino Unido y Alemania) en el elemento #flagDisplay
 
 **BONUS** : Arregla el CSS, que los input y la imagen no estan alineados ni hay separación entre ellos 😁
+**BONUS**: Comprueba que el teléfono tenga exactamente nueve cifras antes de habilitar el botón.

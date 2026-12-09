@@ -27,7 +27,6 @@
             
     </main>
     <script>
-        /* Buena suerte! */
         const countryFlags = {
             "+34": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Spain.svg/1125px-Flag_of_Spain.svg.png?20240115205409", // España
             "+44": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/1200px-Flag_of_the_United_Kingdom_%283-5%29.svg.png?20230715230526", // Reino Unido
@@ -35,7 +34,25 @@
             "+33": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/1200px-Flag_of_France.svg.png?20240925132318"  // Francia
         };
 
-        // Para acceder a la propiedad "+34", recuerda que también se puede hacer asi contruFlags["+34"]
+        const prefixInput = document.querySelector("#phonePrefix");
+        const flag = document.querySelector("#flagDisplay");
+        const button = document.querySelector("#continue");
+
+        function update() {
+            const image = countryFlags[prefixInput.value];
+
+            if (image) {
+                flag.src = image;
+                flag.alt = "Bandera del país seleccionado";
+            } else {
+                flag.removeAttribute("src");
+                flag.alt = "";
+            }
+
+            button.disabled = !image;
+        }
+
+        prefixInput.addEventListener("input", update);
 
     </script>  
 </body>
